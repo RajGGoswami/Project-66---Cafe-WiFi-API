@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cafe &amp; WiFi API</title>
+    <style>
+        :root { color-scheme: light; font-family: system-ui, sans-serif; color: #26372e; background: #f6f3ec; }
+        body { margin: 0; }
+        main { max-width: 860px; margin: auto; padding: 64px 24px; }
+        .eyebrow { text-transform: uppercase; letter-spacing: .13em; color: #52715c; font-size: .8rem; font-weight: 700; }
+        h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.05; margin: 18px 0; letter-spacing: -.045em; }
+        .intro { max-width: 620px; font-size: 1.15rem; line-height: 1.65; color: #48574b; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 38px; }
+        .tag { border: 1px solid #c7d5c8; border-radius: 30px; padding: 7px 13px; font-size: .85rem; background: #e8efe7; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+        .tile { display: block; color: inherit; text-decoration: none; background: #fffdf7; border: 1px solid #dcded4; border-radius: 14px; padding: 22px; }
+        .tile:hover, .tile:focus-visible { border-color: #52715c; outline: 2px solid #52715c; outline-offset: 2px; }
+        .tile strong { display: block; font-size: 1.05rem; margin-bottom: 8px; }
+        .tile p { color: #576258; font-size: .9rem; line-height: 1.5; }
+        code { font-size: .83rem; color: #3d6950; overflow-wrap: anywhere; }
+        .note { margin-top: 32px; padding-top: 18px; border-top: 1px solid #d5d9ce; line-height: 1.6; font-size: .9rem; color: #576258; }
+        a { color: #365e44; }
+    </style>
+</head>
+<body>
+<!-- A simple API landing page. The cards link directly to JSON responses. -->
+<main>
+    <p class="eyebrow">Python portfolio project / REST API</p>
+    <h1>Find your next<br>coffee spot.</h1>
+    <p class="intro">Welcome to the Cafe &amp; WiFi API. Discover cafes by location and explore the amenities that matter when choosing somewhere to work, study or take a coffee break.</p>
+    <!-- Highlight the information stored in the cafe database. -->
+    <div class="tags" aria-label="Cafe information">
+        <span class="tag">Wi-Fi</span><span class="tag">Power sockets</span>
+        <span class="tag">Seating</span><span class="tag">Call-friendly</span>
+        <span class="tag">Coffee prices</span><span class="tag">Toilets</span>
+    </div>
+    <!-- These read-only endpoints can be explored without credentials. -->
+    <section class="grid" aria-label="Explore the API">
+        <a class="tile" href="{{ url_for('all_cafes') }}">
+            <strong>Browse all cafes</strong><p>Explore the complete collection.</p><code>GET /all</code>
+        </a>
+        <a class="tile" href="{{ url_for('random_cafe') }}">
+            <strong>Surprise me</strong><p>Discover a randomly selected cafe.</p><code>GET /random</code>
+        </a>
+        <a class="tile" href="{{ url_for('search_cafe_location', loc='Peckham') }}">
+            <strong>Explore a location</strong><p>See matching cafes in Peckham.</p><code>GET /search?loc=Peckham</code>
+        </a>
+    </section>
+    <p class="note">This is a local REST API demonstration using a supplied sample dataset. Cafe details and prices are not verified live. For adding, updating and removing records, refer to the repository README and Postman collection.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,152 @@
+{
+  "info": {
+    "name": "Cafe & WiFi API",
+    "description": "Local portfolio API. Public reads; write requests require a locally configured key. Set cafe_id to the record you intend to modify. Never export a populated API key.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cafe_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Discover cafes",
+      "item": [
+        {
+          "name": "Welcome page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/",
+            "description": "Open the HTML welcome page."
+          },
+          "response": []
+        },
+        {
+          "name": "All cafes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/all",
+            "description": "Return every cafe."
+          },
+          "response": []
+        },
+        {
+          "name": "Random cafe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/random",
+            "description": "Return a random cafe."
+          },
+          "response": []
+        },
+        {
+          "name": "Search Peckham",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/search?loc=Peckham",
+            "description": "Find cafes by location."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Maintain cafe records",
+      "item": [
+        {
+          "name": "Add a cafe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/add",
+            "description": "Illustrative venue. Edit the name if it already exists. Configure your API key first.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Example Coffee Studio\",\n  \"map_url\": \"https://example.com/map\",\n  \"img_url\": \"https://example.com/cafe.jpg\",\n  \"location\": \"Peckham\",\n  \"seats\": \"20-30\",\n  \"has_toilet\": true,\n  \"has_wifi\": true,\n  \"has_sockets\": true,\n  \"can_take_calls\": false,\n  \"coffee_price\": \"£3.50\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update coffee price",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/update-price/{{cafe_id}}",
+            "description": "Set cafe_id to the intended record before sending.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"new_price\": \"£3.75\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Report closed",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/report-closed/{{cafe_id}}",
+            "description": "Deletes the selected record from the working database. Set cafe_id explicitly."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
