@@ -181,10 +181,8 @@ cafe_wifi_api/
 
 To look up a cafe directly from the database without making an HTTP request, run `python apipract.py 1`. Replace `1` with the cafe ID of your choice.
 
-## Project scope and acknowledgements
+## Project scope
 
 This is a local portfolio project, not a deployed directory or a live source of cafe information. It demonstrates backend development and RESTful CRUD operations rather than a complete production service. The development server is intended for local use only.
-
-Developed as part of Day 66: Build an API with RESTful Routing, from the 100 Days of Code Python bootcamp. I used [this GitHub reference](https://github.com/Mikerniker/100_Days_of_Python/tree/main/Day66) for comparison and as a starting point for the welcome-page concept. The main implementation builds on my own bootcamp solution.
 
 For framework documentation: [Flask](https://flask.palletsprojects.com/) · [Flask-SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/) · [Postman](https://www.postman.com/).
