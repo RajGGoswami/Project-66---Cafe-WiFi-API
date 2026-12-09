@@ -176,8 +176,6 @@ cafe_wifi_api/
 │   └── index.html                     # API welcome page
 ├── Cafe_WiFi_API.postman_collection.json
 ├── requirements.txt
-├── .env.example
-├── .gitignore
 └── README.md
 ```
 
